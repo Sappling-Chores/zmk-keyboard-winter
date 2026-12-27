@@ -18,3 +18,9 @@
 #     artifact-name: corne_left_with_studio
 #
 ---
+
+include:
+  - board: xiao_ble//zmk
+    shield: sfpad
+  - board: xiao_ble//zmk
+    shield: settings_reset

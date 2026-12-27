@@ -1,0 +1,35 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        /* Press keys 1 and 4 together to clear the Bluetooth pairing */
+        bt_clear {
+            timeout-ms = <100>;
+            key-positions = <0 3>;
+            bindings = <&bt BT_CLR>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        music {
+            display-name = "MUSIC";
+            bindings = <&kp C_PREV &kp C_PP &kp C_NEXT &to 1>;
+        };
+
+        youtube {
+            display-name = "YT";
+            bindings = <&kp J &kp K &kp L &to 2>;
+        };
+
+        docs {
+            display-name = "DOCS";
+            bindings = <&kp LC(C) &kp LC(V) &kp LC(Z) &to 0>;
+        };
+    };
+};
